@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stolio
 
-## Getting Started
+Turns a resume into a portfolio website that tells your story. Paste your resume, pick a theme, and get a page to share.
 
-First, run the development server:
+## What it does
+
+- Writes your portfolio from resume text using AI, and rewrites any part you don't like.
+- Five looks: Minimal, Glassmorphism, Neobrutalism, Y2K and Clay.
+- A public page for each user at `/portfolio/<username>`.
+- A chat assistant on the page that answers visitors' questions about you.
+- A dashboard with views and messages, and an editor for the text.
+- Can bring in GitHub projects.
+
+## Stack
+
+Next.js 16, React, TypeScript, Framer Motion, and Prisma with SQLite. AI comes from Ollama or OpenRouter.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npx prisma generate
+npx prisma migrate dev
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Put these in `.env`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | What it is |
+|---|---|
+| `JWT_SECRET` | A long random string for sign-in |
+| `OLLAMA_URL`, `OLLAMA_API_KEY` | If you use Ollama |
+| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | If you use OpenRouter |
+| `GITHUB_TOKEN` | Optional, for bringing in GitHub projects |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app always reads the SQLite file `dev.db` in the project folder.
